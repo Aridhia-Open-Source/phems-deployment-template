@@ -12,7 +12,7 @@ spec:
     spec:
       chart: federated-node
       # Bump this to upgrade the node; git revert to go back
-      version: "2.0.0"
+      version: "REPLACE_ME"  # the chart version to run, e.g. 2.0.0-sandbox.N
       sourceRef:
         kind: HelmRepository
         name: fn-charts
