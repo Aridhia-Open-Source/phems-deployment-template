@@ -1,0 +1,44 @@
+# This site's values for the Federated Node chart. No secret values here: Secrets are in secrets/sops.
+# Images are the chart's defaults (ghcr.io, at the chart's version), so bumping the version in helmrelease.yaml moves them too.
+
+global:
+  # namespaces.yaml makes them, so the first-user Secret can be in the keycloak namespace before install
+  createNamespaces: false
+
+# The node's public host name and id
+host: node.example.org
+nodeId: my-node
+
+integrations:
+  domains:
+    - https://node.example.org
+
+nexus:
+  ui:
+    enabled: true
+    devServer: false
+
+firstUserSecret:
+  name: keycloak-first-user
+  passKey: PASSWORD
+  firstName: First
+  lastName: User
+  # Overridden by the keycloak-first-user Secret's EMAIL (helmrelease.yaml valuesFrom); here for the schema
+  email: first.user@example.org
+
+# The break-glass superuser: its Secret, keycloak-superuser in the keycloak namespace, is in secrets/sops.
+superuserSecret:
+  name: keycloak-superuser
+  userKey: USERNAME
+  passKey: PASSWORD
+
+dagster:
+  enabled: true
+
+# Turn on for projects: the node's own git host (its admin Secret goes in secrets/sops)
+gitea:
+  enabled: false
+
+# The nexus operator, which applies the node config in node-config/
+operator:
+  enabled: true

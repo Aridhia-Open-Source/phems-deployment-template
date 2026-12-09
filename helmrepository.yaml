@@ -1,0 +1,10 @@
+# Where Flux gets the chart: the Federated Node chart, published to GitHub's container registry.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: fn-charts
+  namespace: fn
+spec:
+  type: oci
+  url: oci://ghcr.io/aridhia-open-source/charts
+  interval: 1h
