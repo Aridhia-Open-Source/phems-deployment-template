@@ -23,6 +23,9 @@ spec:
     disableWait: true
   upgrade:
     crds: CreateReplace
+    # Same as install: a values change that adds an in-cluster database (its role job is a post-upgrade hook)
+    # would otherwise wait for pods that need that database, and time out.
+    disableWait: true
     remediation:
       retries: 2
       strategy: rollback
