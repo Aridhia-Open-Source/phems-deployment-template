@@ -2,7 +2,7 @@
 
 The site repository for one Federated Node, delivered by Flux. Make yours from this template ("Use this template" on GitHub), then follow the steps below. Full guide: [Deploy with Flux](https://github.com/Aridhia-Open-Source/PHEMS_federated_node/wiki/Deploy-With-Flux).
 
-Flux applies whatever is merged into `main`. Change the node by pull request; `.github/workflows/validate.yml` checks it first.
+Flux applies whatever is merged into `main`. Change the node by pull request; `ci/validate.sh` checks it first: `.github/workflows/validate.yml` runs it on GitHub, `.gitea/workflows/validate.yml` on Gitea Actions, `azure-pipelines.yml` on Azure DevOps. Keep the one you use.
 
 ## Set up
 

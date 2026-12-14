@@ -13,6 +13,28 @@ integrations:
   domains:
     - https://node.example.org
 
+# Postgres (db-check and the *-db-init hooks need it reachable). REPLACE_ME: your database server.
+db:
+  host: &dbHost REPLACE_ME  # e.g. mydb.postgres.database.azure.com
+
+# Where the node keeps its files. REPLACE_ME: pick one backend (azure, aws, nfs); the chart's storage section lists each one's keys.
+storage:
+  capacity: 10Gi
+  azure:
+    secretName: REPLACE_ME  # the Secret holding the Azure Files account name and key
+    shareName: REPLACE_ME
+
+# Task pods reach cluster DNS and the private ranges by default. Name each dataset database outside them here
+# (see taskNetworkPolicy in the chart's values.yaml).
+# taskNetworkPolicy:
+#   datasetEgress:
+#     - to:
+#         - ipBlock:
+#             cidr: 203.0.113.10/32
+#       ports:
+#         - protocol: TCP
+#           port: 5432
+
 nexus:
   ui:
     enabled: true
@@ -32,8 +54,18 @@ superuserSecret:
   userKey: USERNAME
   passKey: PASSWORD
 
+# Dagster's sensors poll for new pull requests and tasks; the chart's fnDagster.sensors has every setting
+fnDagster:
+  sensors:
+    defaults:
+      enabled: true
+      minIntervalSeconds: 30
+    retryIntervalSeconds: 60
+
 dagster:
   enabled: true
+  postgresql:
+    postgresqlHost: *dbHost
 
 # Turn on for projects: the node's own git host (its admin Secret goes in secrets/sops)
 gitea:
