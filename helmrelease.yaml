@@ -21,6 +21,7 @@ spec:
     crds: CreateReplace
     # In-cluster Postgres role jobs are post-install hooks; do not wait for application pods before running them.
     disableWait: true
+  # A failed upgrade is retried twice, then rolled back to the last good revision
   upgrade:
     crds: CreateReplace
     # Same as install: a values change that adds an in-cluster database (its role job is a post-upgrade hook)
